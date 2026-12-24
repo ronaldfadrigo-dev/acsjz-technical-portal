@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="ACSJZ Technical Portal — library equipment and SIP2 technical support tools.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ACSJZ Technical Portal</title>
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script type="module" src="./assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+      <a class="brand" href="#dashboard" aria-label="ACSJZ dashboard">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span><strong>ACSJZ</strong><small>TECHNICAL PORTAL</small></span>
+      </a>
+      <button type="button" class="mobile-close" aria-label="Close navigation">×</button>
+      <div class="nav-area">
+        <p class="nav-label">Workspace</p>
+        <nav aria-label="Main navigation">
+          <a class="nav-link" href="#dashboard" data-route="dashboard"><span class="nav-icon" aria-hidden="true">▦</span> Dashboard</a>
+          <p class="nav-label tools-label">Library tools</p>
+          <a class="nav-link" href="#gate-configurator" data-route="gate-configurator"><span class="nav-icon" aria-hidden="true">▤</span> Gate Configurator</a>
+          <a class="nav-link" href="#gate-simulator" data-route="gate-simulator"><span class="nav-icon" aria-hidden="true">◇</span> Gate Simulator</a>
+          <a class="nav-link" href="#sip2-manager" data-route="sip2-manager"><span class="nav-icon" aria-hidden="true">▥</span> SIP2 Manager</a>
+          <p class="nav-label tools-label">Resources</p>
+          <a class="nav-link" href="#documentation" data-route="documentation"><span class="nav-icon" aria-hidden="true">▱</span> Documentation</a>
+          <a class="nav-link" href="#release-notes" data-route="release-notes"><span class="nav-icon" aria-hidden="true">◷</span> Release notes</a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <span class="status-dot neutral"></span>
+        <div><strong>Local Connector</strong><small>Not integrated</small></div>
+      </div>
+      <p class="sidebar-revision">ACSJZ Technical Portal · R0001</p>
+    </aside>
+    <section class="workspace">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button type="button" class="mobile-menu" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>Technical Portal</span><span aria-hidden="true">/</span><strong id="breadcrumb">Dashboard</strong></div>
+        </div>
+        <div class="topbar-end"><span class="pill environment"><span class="status-dot amber"></span> Development</span></div>
+      </header>
+      <main id="main" tabindex="-1">
+        <section id="view" aria-live="polite" aria-atomic="false"></section>
+        <noscript><div class="notice">JavaScript is required for module navigation. R0001 is a public frontend preview; no workstation operations are available.</div></noscript>
+      </main>
+      <footer class="footer"><span>ACSJZ Technical Portal</span><span>R0001 · Foundation preview</span></footer>
+    </section>
+  </div>
+</body>
+</html>

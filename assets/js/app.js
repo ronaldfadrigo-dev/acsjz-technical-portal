@@ -1,0 +1,114 @@
+import { MODULES, ROUTES, STAGES, VERSION, resolveRoute, getModule } from './catalog.js';
+
+const view = document.querySelector('#view');
+const menu = document.querySelector('.mobile-menu');
+const shell = document.querySelector('.shell');
+const main = document.querySelector('#main');
+
+function esc(text) {
+  return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
+const icon = (module) => `<span class="module-icon ${esc(module.tone)}" aria-hidden="true">${esc(module.symbol)}</span>`;
+const list = items => `<ul class="detail-list">${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
+const pageTitle = (title, description) => `<div class="page-heading"><h1>${esc(title)}</h1><p>${esc(description)}</p></div>`;
+
+function moduleCard(module) {
+  return `<article class="tool-card">
+    <div class="tool-top">${icon(module)}<span class="module-kind">${esc(module.kind)}</span></div>
+    <h3>${esc(module.name)}</h3><p class="description">${esc(module.description)}</p>
+    <div class="tool-meta"><span class="revision">${esc(module.revision)}</span><span class="integration"><span class="status-dot neutral"></span> Integration pending</span></div>
+    <a class="module-link" href="#${esc(module.id)}">View module <span aria-hidden="true">→</span></a>
+  </article>`;
+}
+
+function dashboard() {
+  return `${pageTitle('Technical workspace', 'Library equipment configuration, diagnostics and middleware support.')}
+    <section class="overview-grid" aria-label="Portal status">
+      <article class="hero">
+        <div class="hero-content"><p class="eyebrow">ACSJZ · FOUNDATION</p><h2>One workspace.<br>Three technical tools.</h2>
+        <p>Prepare your field service workflow from a single portal. The existing standalone tools remain unchanged.</p>
+        <a class="hero-link" href="#documentation">Read the setup guide <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-grid"></div><div class="art-path path-a"></div><div class="art-path path-b"></div><div class="art-path path-c"></div>
+          <div class="art-node node-top">▤</div><div class="art-node node-middle">◇</div><div class="art-node node-bottom">▥</div><div class="art-hub"><span>ACSJZ</span><i></i><i></i><i></i></div>
+        </div>
+      </article>
+      <article class="connector-card">
+        <div class="connector-top"><span class="connector-icon" aria-hidden="true">⌁</span><span class="pill subtle"><span class="status-dot neutral"></span> Not integrated</span></div>
+        <h2>Local Connector</h2><p>Local PC operations are disabled in R0001. No Windows service, file or network access is requested.</p>
+        <a href="#documentation" class="text-link">Connection requirements <span aria-hidden="true">→</span></a>
+      </article>
+    </section>
+    <div class="section-heading"><h2>Applications</h2><span>3 standalone tools</span></div>
+    <section class="tool-grid" aria-label="Applications">${MODULES.map(moduleCard).join('')}</section>
+    <section class="release-panel">
+      <div><h2>Development roadmap</h2><p>Current scope: website foundation only.</p></div>
+      <ol class="roadmap">${STAGES.map((stage, index) => `<li class="${esc(stage.state)}"><span class="step-number">${index + 1}</span><span>${esc(stage.name)}</span>${stage.state === 'current' ? '<small>Current</small>' : '<small>Planned</small>'}</li>`).join('')}</ol>
+    </section>`;
+}
+
+function modulePage(module) {
+  return `<a class="back-link" href="#dashboard">← Dashboard</a>
+    <div class="module-heading">${icon(module)}<div><h1>${esc(module.name)}</h1><p>Standalone baseline · ${esc(module.revision)}</p></div></div>
+    <div class="notice"><span class="status-dot amber"></span><div><strong>Web integration pending</strong><p>This module is an informational preview. Use the existing approved standalone application for real operations. No client data is collected.</p></div></div>
+    <div class="detail-grid">
+      <article class="panel"><h2>Overview</h2><p>${esc(module.overview)}</p><h2>Planned capabilities</h2>${list(module.capabilities)}</article>
+      <article class="panel"><h2>Prerequisites</h2>${list(module.prerequisites)}<h2>Typical workflow</h2><ol class="workflow">${module.workflow.map(step => `<li>${esc(step)}</li>`).join('')}</ol></article>
+    </div>
+    <div class="panel next-panel"><div><h2>Integration requirements</h2><p>Authentication and local connector authorization must be established before enabling execution.</p></div><a class="primary-link" href="#documentation">Setup guide →</a></div>`;
+}
+
+function documentation() {
+  return `${pageTitle('Documentation', 'Installation boundaries and the planned integration workflow.')}
+    <div class="notice"><span class="status-dot amber"></span><div><strong>Public foundation preview</strong><p>Authentication is not implemented. Do not enter customer settings, credentials or private files here.</p></div></div>
+    <div class="detail-grid">
+      <article class="panel"><h2>Using the portal</h2><ol class="workflow"><li>Open the dashboard and choose a tool.</li><li>Read its prerequisites and overview.</li><li>For now, use your approved standalone installation for any actual operation.</li><li>Firebase and the local connector will be integrated in later revisions.</li></ol></article>
+      <article class="panel"><h2>Local Connector requirements</h2>${list(['Approved by the client IT administrator.', 'One-time local installation with least privilege.', 'Loopback-only service and authenticated, origin-bound sessions.', 'Allowlisted operations with local confirmation for privileged changes.', 'Customer records and credentials stay on the workstation.'])}</article>
+      <article class="panel"><h2>Gate tools</h2><p>Install the approved complete standalone distribution, including its dependencies. Do not copy only the executable from an onedir build.</p><a class="text-link" href="#gate-configurator">Gate Configurator →</a><br><a class="text-link" href="#gate-simulator">Gate Simulator →</a></article>
+      <article class="panel"><h2>MEDAD SIP2 prerequisites</h2>${list(['Windows PowerShell 5.1, .NET Framework 4.8+ and Java 21 x64.', 'Exact trusted vendor JAR, sip2.conf and sip2-tenants.conf.', 'Free assigned service/health ports and authorized tenant account.'])}<a class="text-link" href="#sip2-manager">SIP2 Manager →</a></article>
+    </div>`;
+}
+
+function releaseNotes() {
+  return `${pageTitle('Release notes', 'Versioned development history and verification boundaries.')}
+    <article class="panel release-history"><div class="release-heading"><span class="revision">${VERSION}</span><span class="pill environment">Foundation</span></div><h2>Initial portal structure</h2>
+    ${list(['Responsive dashboard and module navigation', 'Three read-only module information pages', 'Documentation and release history', 'Dependency-free static frontend and automated source checks'])}
+    <h2>Not implemented</h2>${list(['Firebase login or user authorization', 'Local Connector discovery, communication or execution', 'Private installer downloads or customer data storage'])}
+    <p class="muted">Existing standalone revisions remain independent. No production readiness claim is made.</p></article>`;
+}
+
+function closeMenu() {
+  shell.classList.remove('menu-open');
+  menu.setAttribute('aria-expanded', 'false');
+}
+function render({ focus = false } = {}) {
+  const route = resolveRoute(location.hash);
+  document.querySelectorAll('[data-route]').forEach(link => {
+    if (link.dataset.route === route) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  document.querySelector('#breadcrumb').textContent = ROUTES[route];
+  document.title = `${ROUTES[route]} | ACSJZ Technical Portal`;
+  const module = getModule(route);
+  view.innerHTML = module ? modulePage(module) : route === 'documentation' ? documentation() : route === 'release-notes' ? releaseNotes() : dashboard();
+  closeMenu();
+  if (focus) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
+}
+
+menu.addEventListener('click', () => {
+  const open = shell.classList.toggle('menu-open');
+  menu.setAttribute('aria-expanded', String(open));
+});
+document.querySelector('.mobile-close').addEventListener('click', () => { closeMenu(); menu.focus(); });
+document.querySelector('.skip-link').addEventListener('click', event => {
+  event.preventDefault(); main.focus(); main.scrollIntoView();
+});
+document.querySelector('.sidebar').addEventListener('click', event => {
+  if (event.target.closest('a')) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && shell.classList.contains('menu-open')) { closeMenu(); menu.focus(); }
+});
+window.addEventListener('hashchange', () => render({ focus: true }));
+render();

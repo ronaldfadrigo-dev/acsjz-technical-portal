@@ -1,0 +1,14 @@
+{
+  "name": "acsjz-technical-portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ACSJZ Technical Portal — R0001 website foundation",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check assets/js/app.js && node --check assets/js/catalog.js && node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
