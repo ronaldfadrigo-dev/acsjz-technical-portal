@@ -4,6 +4,8 @@ const view = document.querySelector('#view');
 const menu = document.querySelector('.mobile-menu');
 const shell = document.querySelector('.shell');
 const main = document.querySelector('#main');
+const connectorRelease = 'https://github.com/ronaldfadrigo-dev/acsjz-technical-portal/releases/download/connector-r0002/';
+const connectorArchive = 'ACSJZ_Local_Connector_R0002_Windows_x64.zip';
 
 function esc(text) {
   return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -35,16 +37,16 @@ function dashboard() {
         </div>
       </article>
       <article class="connector-card">
-        <div class="connector-top"><span class="connector-icon" aria-hidden="true">⌁</span><span class="pill subtle"><span class="status-dot neutral"></span> Not integrated</span></div>
-        <h2>Local Connector</h2><p>Local PC operations are disabled in R0001. No Windows service, file or network access is requested.</p>
-        <a href="#documentation" class="text-link">Connection requirements <span aria-hidden="true">→</span></a>
+        <div class="connector-top"><span class="connector-icon" aria-hidden="true">⌁</span><span class="pill subtle"><span class="status-dot neutral"></span> Read-only preview</span></div>
+        <h2>Local Connector</h2><p>Local PC operations are disabled on the public site. Download the approved connector to open the read-only local workspace.</p>
+        <a href="#local-connector" class="text-link">Download and launch <span aria-hidden="true">→</span></a>
       </article>
     </section>
     <div class="section-heading"><h2>Applications</h2><span>3 standalone tools</span></div>
     <section class="tool-grid" aria-label="Applications">${MODULES.map(moduleCard).join('')}</section>
     <section class="release-panel">
-      <div><h2>Development roadmap</h2><p>Current scope: website foundation only.</p></div>
-      <ol class="roadmap">${STAGES.map((stage, index) => `<li class="${esc(stage.state)}"><span class="step-number">${index + 1}</span><span>${esc(stage.name)}</span>${stage.state === 'current' ? '<small>Current</small>' : '<small>Planned</small>'}</li>`).join('')}</ol>
+      <div><h2>Development roadmap</h2><p>Current scope: local connector distribution and read-only diagnostics.</p></div>
+      <ol class="roadmap">${STAGES.map((stage, index) => `<li class="${esc(stage.state)}"><span class="step-number">${index + 1}</span><span>${esc(stage.name)}</span>${stage.state === 'current' ? '<small>Current</small>' : stage.state === 'complete' ? '<small>Complete</small>' : '<small>Planned</small>'}</li>`).join('')}</ol>
     </section>`;
 }
 
@@ -59,11 +61,29 @@ function modulePage(module) {
     <div class="panel next-panel"><div><h2>Integration requirements</h2><p>Authentication and local connector authorization must be established before enabling execution.</p></div><a class="primary-link" href="#documentation">Setup guide →</a></div>`;
 }
 
+function localConnector() {
+  return `<a class="back-link" href="#dashboard">← Dashboard</a>
+    ${pageTitle('Local Connector', 'Download and open the authorized read-only Windows workspace.')}
+    <article class="panel">
+      <div class="release-heading"><span class="revision">R0002</span><span class="pill environment">Windows x64 · Preview</span></div>
+      <h2>ACSJZ Local Connector</h2><p>Portable Windows package with a bundled Python runtime. No separate Python installation required.</p>
+      <a class="primary-link" href="${connectorRelease}${connectorArchive}">Download Local Connector (ZIP) ↓</a>
+      <p><a class="text-link" href="${connectorRelease}${connectorArchive}.sha256">SHA-256 checksum</a></p>
+      <p><a class="text-link" href="https://github.com/ronaldfadrigo-dev/acsjz-technical-portal/releases/tag/connector-r0002" target="_blank" rel="noopener noreferrer">Release information ↗</a></p>
+    </article>
+    <section class="panel next-panel"><div><h2>Already running?</h2><p>Open the local workspace on this PC. Start the connector first.</p></div><a class="primary-link" href="http://127.0.0.1:8766/#local-connector" target="_blank" rel="noopener noreferrer">Open local workspace ↗</a></section>
+    <div class="detail-grid">
+      <article class="panel"><h2>Setup</h2><ol class="workflow"><li>Download the ZIP and verify its SHA-256 checksum against the release.</li><li>Extract the entire ACSJZ_Local_Connector folder.</li><li>Run ACSJZ_Local_Connector.exe as a normal user.</li><li>Open the local workspace and enter the temporary code from the connector console; run discovery.</li></ol></article>
+      <article class="panel"><h2>Requirements and security</h2>${list(['Windows x64 and client IT approval.', 'Preview build; unsigned executable. Follow client application-control policies.', 'Keep the whole extracted folder together.', 'The browser cannot launch the executable automatically.', 'Run locally only. Pairing and diagnostic data stay on the workstation.'])}</article>
+    </div>
+    <p class="muted">The public portal does not detect, pair with or control this PC. Configuration and service changes remain disabled.</p>`;
+}
+
 function documentation() {
   return `${pageTitle('Documentation', 'Installation boundaries and the planned integration workflow.')}
-    <div class="notice"><span class="status-dot amber"></span><div><strong>Public foundation preview</strong><p>Authentication is not implemented. Do not enter customer settings, credentials or private files here.</p></div></div>
+    <div class="notice"><span class="status-dot amber"></span><div><strong>Public download preview</strong><p>Authentication is not implemented. Do not enter customer settings, credentials or private files here.</p></div></div>
     <div class="detail-grid">
-      <article class="panel"><h2>Using the portal</h2><ol class="workflow"><li>Open the dashboard and choose a tool.</li><li>Read its prerequisites and overview.</li><li>For now, use your approved standalone installation for any actual operation.</li><li>Firebase and the local connector will be integrated in later revisions.</li></ol></article>
+      <article class="panel"><h2>Using the portal</h2><ol class="workflow"><li>Open the dashboard and choose a tool.</li><li>Read its prerequisites and overview.</li><li>Download and open the read-only Local Connector. Use approved standalone tools for any configuration.</li><li>Firebase and tool execution will be integrated in later revisions.</li></ol></article>
       <article class="panel"><h2>Local Connector requirements</h2>${list(['Approved by the client IT administrator.', 'One-time local installation with least privilege.', 'Loopback-only service and authenticated, origin-bound sessions.', 'Allowlisted operations with local confirmation for privileged changes.', 'Customer records and credentials stay on the workstation.'])}</article>
       <article class="panel"><h2>Gate tools</h2><p>Install the approved complete standalone distribution, including its dependencies. Do not copy only the executable from an onedir build.</p><a class="text-link" href="#gate-configurator">Gate Configurator →</a><br><a class="text-link" href="#gate-simulator">Gate Simulator →</a></article>
       <article class="panel"><h2>MEDAD SIP2 prerequisites</h2>${list(['Windows PowerShell 5.1, .NET Framework 4.8+ and Java 21 x64.', 'Exact trusted vendor JAR, sip2.conf and sip2-tenants.conf.', 'Free assigned service/health ports and authorized tenant account.'])}<a class="text-link" href="#sip2-manager">SIP2 Manager →</a></article>
@@ -72,9 +92,9 @@ function documentation() {
 
 function releaseNotes() {
   return `${pageTitle('Release notes', 'Versioned development history and verification boundaries.')}
-    <article class="panel release-history"><div class="release-heading"><span class="revision">${VERSION}</span><span class="pill environment">Foundation</span></div><h2>Initial portal structure</h2>
-    ${list(['Responsive dashboard and module navigation', 'Three read-only module information pages', 'Documentation and release history', 'Dependency-free static frontend and automated source checks'])}
-    <h2>Not implemented</h2>${list(['Firebase login or user authorization', 'Local Connector discovery, communication or execution', 'Private installer downloads or customer data storage'])}
+    <article class="panel release-history"><div class="release-heading"><span class="revision">${VERSION}</span><span class="pill environment">Download preview</span></div><h2>Connector distribution preview</h2>
+    ${list(['Responsive dashboard and module navigation', 'Three read-only module information pages', 'Documentation and release history', 'Version-pinned Local Connector ZIP and checksum links'])}
+    <h2>Not implemented</h2>${list(['Firebase login or user authorization', 'Direct public-site Local Connector communication or tool execution', 'Private installer downloads or customer data storage'])}
     <p class="muted">Existing standalone revisions remain independent. No production readiness claim is made.</p></article>`;
 }
 
@@ -91,7 +111,7 @@ function render({ focus = false } = {}) {
   document.querySelector('#breadcrumb').textContent = ROUTES[route];
   document.title = `${ROUTES[route]} | ACSJZ Technical Portal`;
   const module = getModule(route);
-  view.innerHTML = module ? modulePage(module) : route === 'documentation' ? documentation() : route === 'release-notes' ? releaseNotes() : dashboard();
+  view.innerHTML = module ? modulePage(module) : route === 'documentation' ? documentation() : route === 'release-notes' ? releaseNotes() : route === 'local-connector' ? localConnector() : dashboard();
   closeMenu();
   if (focus) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
 }

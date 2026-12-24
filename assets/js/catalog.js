@@ -1,5 +1,5 @@
 /** Public module metadata only. No customer data, secrets, or execution code. */
-export const VERSION = 'R0001';
+export const VERSION = 'R0002-D1';
 
 export const MODULES = Object.freeze([
   Object.freeze({
@@ -48,6 +48,7 @@ export const ROUTES = Object.freeze({
   'gate-configurator': 'Gate Configurator',
   'gate-simulator': 'Gate Simulator',
   'sip2-manager': 'SIP2 Manager',
+  'local-connector': 'Local Connector',
   documentation: 'Documentation',
   'release-notes': 'Release notes'
 });
@@ -62,9 +63,9 @@ export function getModule(id) {
 }
 
 export const STAGES = Object.freeze([
-  { name: 'Website foundation', state: 'current' },
-  { name: 'Firebase authentication', state: 'pending' },
-  { name: 'Local Connector', state: 'pending' },
+  { name: 'Website foundation', state: 'complete' },
+  { name: 'Local Connector', state: 'current' },
   { name: 'Tool integration', state: 'pending' },
+  { name: 'Firebase authentication', state: 'pending' },
   { name: 'Security and acceptance testing', state: 'pending' }
 ]);

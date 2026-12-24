@@ -9,7 +9,7 @@ const app = await readFile(new URL('../assets/js/app.js', import.meta.url), 'utf
 const css = await readFile(new URL('../assets/css/styles.css', import.meta.url), 'utf8');
 
 test('R0001 public baseline has exactly three unique modules', () => {
-  assert.equal(VERSION,'R0001');
+  assert.equal(VERSION,'R0002-D1');
   assert.equal(MODULES.length,3);
   assert.equal(new Set(MODULES.map(m => m.id)).size,3);
   for (const m of MODULES) {
@@ -56,4 +56,13 @@ test('frontend assets contain no vendor binaries or configuration files', async 
     const files = await readdir(new URL('../assets/' + folder + '/',import.meta.url));
     assert.ok(files.every(file => /\.(js|css|svg)$/.test(file)));
   }
+});
+
+test('connector download route has pinned ZIP, checksum and explicit local navigation', () => {
+  assert.equal(resolveRoute('#local-connector'),'local-connector');
+  assert.match(app,/releases\/download\/connector-r0002\//);
+  assert.match(app,/ACSJZ_Local_Connector_R0002_Windows_x64\.zip/);
+  assert.ok(app.includes('${connectorArchive}.sha256'));
+  assert.ok(app.includes('http://127.0.0.1:8766/#local-connector'));
+  assert.match(app,/public portal does not detect, pair with or control/);
 });
