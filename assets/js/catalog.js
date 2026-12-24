@@ -1,5 +1,5 @@
 /** Public module metadata only. No customer data, secrets, or execution code. */
-export const VERSION = 'R0002-D2';
+export const VERSION = 'R0003';
 
 export const MODULES = Object.freeze([
   Object.freeze({
@@ -10,7 +10,7 @@ export const MODULES = Object.freeze([
     symbol: '▤',
     tone: 'blue',
     description: 'Detect installations, configure RFID gates and validate SIP2 settings.',
-    overview: 'The existing Windows configurator manages verified Bibliotheca staffConnect gate installations. The web module will reuse its validated configuration engine when the approved Local Connector is ready.',
+    overview: 'The existing Windows configurator manages verified Bibliotheca staffConnect gate installations. The Gate Configurator is now available through the protected Local Connector.',
     capabilities: ['Installation discovery and version check', 'Multiple gate sets and reader connectivity', 'RFID formats and counter mapping', 'Read-only SIP2 diagnostics', 'Preview, customer backup and rollback'],
     prerequisites: ['Supported staffConnect gate installation', 'Confirmed reader model, address and tag format', 'Administrator approval for changes'],
     workflow: ['Detect the current installation.', 'Capture a customer backup before changing files.', 'Prepare and review the configuration draft.', 'Apply only after authorized local confirmation; verify actual device operation.']
@@ -64,8 +64,8 @@ export function getModule(id) {
 
 export const STAGES = Object.freeze([
   { name: 'Website foundation', state: 'complete' },
-  { name: 'Local Connector', state: 'current' },
-  { name: 'Tool integration', state: 'pending' },
+  { name: 'Local Connector', state: 'complete' },
+  { name: 'Tool integration', state: 'current' },
   { name: 'Firebase authentication', state: 'pending' },
   { name: 'Security and acceptance testing', state: 'pending' }
 ]);

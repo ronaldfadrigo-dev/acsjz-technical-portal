@@ -1,5 +1,10 @@
 # Changelog
 
+## R0003
+- Local Connector R0003-A7-HF1 distribution.
+- Gate Configurator available locally.
+- Physical RFID hardware validation pending.
+
 ## R0002-D1 — Connector distribution preview
 - Add a dedicated Local Connector page, pinned ZIP and checksum download links, and manual local-workspace launcher.
 - Retain the original design, static-site security policy, and standalone modules.
