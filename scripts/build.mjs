@@ -22,5 +22,5 @@ async function walk(dir, prefix='') {
   }
 }
 await walk(out);
-await writeFile(resolve(out, 'manifest.json'), JSON.stringify({ revision: 'R0001', files }, null, 2) + '\n', 'utf8');
+await writeFile(resolve(out, 'manifest.json'), JSON.stringify({ revision: 'R0002-D2', files }, null, 2) + '\n', 'utf8');
 console.log(`Build complete: dist/ (${files.length} static files; SHA-256 manifest generated)`);

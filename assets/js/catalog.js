@@ -1,5 +1,5 @@
 /** Public module metadata only. No customer data, secrets, or execution code. */
-export const VERSION = 'R0002-D1';
+export const VERSION = 'R0002-D2';
 
 export const MODULES = Object.freeze([
   Object.freeze({

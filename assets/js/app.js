@@ -1,4 +1,4 @@
-import { MODULES, ROUTES, STAGES, VERSION, resolveRoute, getModule } from './catalog.js';
+import { MODULES, ROUTES, STAGES, VERSION, resolveRoute, getModule } from './catalog.js?v=R0002-D2';
 
 const view = document.querySelector('#view');
 const menu = document.querySelector('.mobile-menu');

@@ -15,3 +15,10 @@
 - Existing standalone applications remain unchanged.
 
 Acceptance: run source checks, build and Windows browser smoke test. Publication is separate from verification. Future tool operations require authentication, connector validation, client authorization and additional integration tests.
+
+## R0002-D2
+- Add revision-based asset cache busting.
+- Synchronize build manifest revision.
+- Add cache consistency regression test.
+- Verification: 10 passed, 0 failed.
+- Preserve existing Local Connector and UI design.

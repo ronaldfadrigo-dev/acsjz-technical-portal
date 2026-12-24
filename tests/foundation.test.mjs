@@ -9,7 +9,7 @@ const app = await readFile(new URL('../assets/js/app.js', import.meta.url), 'utf
 const css = await readFile(new URL('../assets/css/styles.css', import.meta.url), 'utf8');
 
 test('R0001 public baseline has exactly three unique modules', () => {
-  assert.equal(VERSION,'R0002-D1');
+  assert.equal(VERSION,'R0002-D2');
   assert.equal(MODULES.length,3);
   assert.equal(new Set(MODULES.map(m => m.id)).size,3);
   for (const m of MODULES) {
