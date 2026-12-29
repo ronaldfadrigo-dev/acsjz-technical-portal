@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Field setup, commissioning and client training for Bibliotheca staffConnect Inventory and FEIG PRH200.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Mobile Inventory — Setup Guide | ACSJZ Technical Portal</title>
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.css?v=R0003">
+<style>
+.guide-shell{max-width:1040px;margin:0 auto;padding:30px 24px 52px}
+.guide-shell .panel{margin:0 0 17px;overflow-wrap:anywhere}
+.guide-shell p:last-child{margin-bottom:0}
+.guide-shell h3{font-size:15px;margin:20px 0 8px}
+.guide-shell code,.guide-shell pre{font-family:Consolas,"Courier New",monospace;font-size:13px}
+.guide-shell code{overflow-wrap:anywhere}
+.guide-shell pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5f9;color:#15263b;padding:14px;border:1px solid #dfe5ed;border-radius:7px;line-height:1.65;margin:12px 0}
+.guide-shell .links{display:flex;gap:12px;flex-wrap:wrap}
+.guide-shell .jump{display:flex;flex-wrap:wrap;gap:6px 20px}
+.guide-shell .jump a{font-size:13px;color:#1b5cbe;padding:4px 0}
+.guide-shell .jump a:hover{text-decoration:underline}
+.guide-shell .critical{border-left:4px solid #1c9585}
+.guide-shell .checklist{list-style:none;padding:0;line-height:1.6;color:#43566e;margin:0;font-size:14px}
+.guide-shell .checklist li{margin:7px 0}
+.guide-shell input[type="checkbox"]{accent-color:#1c9585;margin-right:9px}
+.guide-shell table{width:100%;border-collapse:collapse;font-size:13px;color:#43566e;text-align:left}
+.guide-shell td,.guide-shell th{vertical-align:top;padding:10px 8px;border-bottom:1px solid #dfe5ed}
+.guide-shell th{color:#15263b;background:#f2f5f9}
+.guide-shell .table-wrap{overflow:auto}
+.guide-shell section{scroll-margin-top:16px}
+@media(max-width:600px){.guide-shell{padding:20px 14px 40px}.guide-shell .panel{padding:17px}.guide-shell .primary-link{white-space:normal}}
+@media print{.topbar,.back-link,.jump,.footer{display:none}.guide-shell{padding:0;max-width:none}.guide-shell .panel{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="breadcrumb"><a class="text-link" href="../../index.html#dashboard">ACSJZ Technical Portal</a><span aria-hidden="true">/</span><strong>Setup &amp; Training Guides</strong></div>
+</header>
+<main class="guide-shell" id="main">
+<a class="back-link" href="../../index.html#dashboard">← Back to dashboard</a>
+<div class="page-heading"><h1>Mobile Inventory — Setup Guide</h1><p>Bibliotheca staffConnect Inventory · FEIG PRH200 · Windows · Field commissioning and training</p></div>
+<div class="panel">
+ <h2>Vendor resources</h2>
+ <p>Obtain the correct software installer, current manuals and device-specific license from Bibliotheca. The official cloud may require authorized access.</p>
+ <div class="links"><a class="primary-link" href="https://nextcloud.mybibliotheca.com/index.php/s/JKBsH83jmQmCSrJ" target="_blank" rel="noopener noreferrer">Bibliotheca Cloud ↗</a><a class="text-link" href="https://nextcloud.mybibliotheca.com/index.php/s/JKBsH83jmQmCSrJ?path=%2FSoftware%20and%20Documentation%2FCurrent%20Product%20Range%2FProduct%20Zone%20-%20Product%20Documentation%2FMobile%20Solutions%2Fmobile%20inventory" target="_blank" rel="noopener noreferrer">Mobile Inventory documentation ↗</a></div>
+ <p class="muted">Reference manual: G-LBIS1068EN.006 — mobile inventory installation guide. Configuration examples below reflect staffConnect Inventory 1.57.0 and the PRH200; confirm the installed version and customer requirements.</p>
+</div>
+<nav class="panel" aria-label="Guide sections">
+<h2>Quick navigation</h2>
+<div class="jump"><a href="#license">1. License</a><a href="#install">2. Install</a><a href="#paths">3. Configuration files</a><a href="#network">4. Wi-Fi / reader</a><a href="#lms">5. LMS / SIP2</a><a href="#utf8">6. Arabic / UTF-8</a><a href="#scan">7. First scan</a><a href="#training">8. Client training</a><a href="#files">9. Import / export</a><a href="#troubleshoot">10. Troubleshooting</a><a href="#backup">11. Backup</a><a href="#commissioning">12. Checklist</a></div>
+</nav>
+<section class="panel" id="license">
+<h2>1. Request the device license before the visit</h2>
+<ol class="workflow"><li>Identify each Mobile Inventory reader. Photograph the serial-number label underneath the unit; include its MAC address if shown.</li><li>Send the sales order (SO) and the serial numbers of all readers to Bibliotheca support and request their corresponding licenses.</li><li>Wait for the original license files and confirm which file belongs to each reader before scheduling the installation.</li><li>Install the issued license file in the following directory, unless the vendor's instructions for the supplied version specify otherwise.</li></ol>
+<pre>C:\ProgramData\bibliotheca\staffConnect Inventory</pre>
+<p>Keep the original license filename and preserve a restricted backup. This is the application-data root, not the config subfolder. A missing or expired license can prevent startup; a license not matched to the reader can fail when starting a scan.</p>
+</section>
+<section class="panel" id="install">
+<h2>2. Install staffConnect Inventory on the laptop</h2>
+<ol class="workflow"><li>Obtain the approved Windows installer from Bibliotheca Cloud; verify its version against the device and license.</li><li>Install with customer IT authorization and confirm the following program directory exists.</li><li>Use the installed shortcut or supplied Launcher.bat to start staffConnect Inventory. The reviewed 1.57.0 installation contains a bundled Java runtime; use the supported vendor runtime rather than replacing it arbitrarily.</li><li>Close the application before editing configuration or copying license files. Launch again after placing the license.</li></ol>
+<pre>C:\Program Files (x86)\Bibliotheca\staffConnect Inventory</pre>
+</section>
+<section class="panel" id="paths">
+<h2>3. Know which configuration files to edit</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Location</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><td><code>C:\Program Files (x86)\Bibliotheca\staffConnect Inventory</code></td><td>Installed JAR, bundled runtime, launcher and internal factory configuration/profile templates. Do not modify the JAR.</td></tr>
+<tr><td><code>C:\ProgramData\bibliotheca\staffConnect Inventory\config\config.ini</code></td><td>Existing customer configuration. Use this file for reader, LMS, encoding and other supported settings. Back it up first; preserve other sections and values.</td></tr>
+<tr><td><code>C:\ProgramData\bibliotheca\staffConnect Inventory\config\configLocal.ini</code></td><td>If present, a possible local override depending on the version. Investigate conflicting values and effective configuration; do not create, delete or change it by default.</td></tr>
+<tr><td><code>C:\ProgramData\bibliotheca\staffConnect Inventory\log</code></td><td>Application logs; inspect for errors when troubleshooting.</td></tr>
+</tbody></table></div>
+<p>ProgramData is normally hidden. Paste the full path into File Explorer. The program-files templates and code implement the functions; the existing ProgramData config.ini selects and configures supported behavior. It does not contain all application logic.</p>
+</section>
+<section class="panel" id="network">
+<h2>4. Connect the laptop to the RFID reader</h2>
+<ol class="workflow"><li>Charge the PRH200, power it on and wait for its wireless network to become available.</li><li>For direct connection, join the reader's Wi-Fi (factory SSID PRH200). Use the device's current Wi-Fi credentials or the vendor documentation for factory setup.</li><li>Direct factory reader endpoint: <code>192.168.10.10:10001</code>. Verify the actual IP and port before changing configuration.</li><li>In staffConnect Inventory, use <strong>Config → Find RFID reader → Search</strong>, select the matching PRH200 and choose <strong>Use IP address</strong>. In shared-network mode, use the reader's address assigned by the approved network; it may change under DHCP.</li><li>For online inventory with a direct reader connection, retain a second network path to the LMS (e.g., Ethernet or another Wi-Fi adapter). Offline scanning can use just the reader connection.</li></ol>
+<pre>Test-NetConnection 192.168.10.10 -Port 10001</pre>
+<p>For the direct factory endpoint, expected result: <code>TcpTestSucceeded : True</code>. Use the actual address for a reader configured differently. Only one application should hold the reader connection at a time.</p>
+<h3>Example reader settings in config.ini</h3>
+<pre>[config]
+reader=feigPRH200
+port=tcp:192.168.10.10:10001</pre>
+<p>Merge into the existing section. Verify the library's RFID data model, library ID and AFI/EAS requirements before choosing validDataModels or related values. For ordinary inventory, leave <strong>Write security: No change</strong>.</p>
+</section>
+<section class="panel" id="lms">
+<h2>5. Configure LMS / SIP2 when required</h2>
+<ol class="workflow"><li>Open Config → LMS. Select the correct LMS protocol/profile. For Standard SIP2 use the stdsip profile.</li><li>Enter the client-approved IP/hostname and port; use the appropriate login and checksum options for its SIP2 service. Do not use the example endpoint in production.</li><li>Confirm the network route to the LMS, test the endpoint, then use the application's LMS connection option to verify item information using a test item.</li></ol>
+<pre>[config]
+lmsType=stdsip
+lmsHost=192.168.1.100:6443</pre>
+<pre>Test-NetConnection 192.168.1.100 -Port 6443</pre>
+<p>The address and port above are examples only. If using a different protocol or profile, follow that version's vendor instructions. Keep customer logins and credentials out of the public portal and shared reports.</p>
+</section>
+<section class="panel critical" id="utf8">
+<h2>6. Arabic support — mandatory UTF-8 check</h2>
+<p>For Standard SIP2, edit the existing file below. Back up the file and close the application first.</p>
+<pre>C:\ProgramData\bibliotheca\staffConnect Inventory\config\config.ini</pre>
+<p><strong>Field-confirmed Standard SIP2 encoding override:</strong></p>
+<pre>[config.lms.stdsip]
+charset=utf8</pre>
+<ol class="workflow"><li>If the section already exists, update its charset value instead of adding a duplicate section.</li><li>Preserve other values and save the configuration as UTF-8. Restart staffConnect Inventory.</li><li>Read an actual Arabic item through SIP2. Confirm the Arabic title and author display correctly, e.g. <span lang="ar" dir="rtl">المكتبة الرقمية — أحمد محمد</span>.</li><li>Verify Arabic search-file import and inventory export separately. Where the existing file-specific configuration sections expose charset (e.g., config.searchFile, config.sequenceFile, config.titleFile), use the supported UTF-8 setting for that section.</li></ol>
+<p class="muted">The exact SIP2 spelling charset=utf8 is confirmed by ACSJZ field experience. Verify the installed customer system and actual SIP2 response at commissioning; this guide is not a live test result.</p>
+</section>
+<section class="panel" id="scan">
+<h2>7. Perform the first inventory scan</h2>
+<ol class="workflow"><li>Keep the reader powered and connected. Launch staffConnect Inventory and confirm the license and reader are recognized.</li><li>In Config, review General, Notifications, LMS and Search Files. Use the correct site data model and inventory output location. Keep automatic check-in disabled and Write security set to No change for training.</li><li>Choose Use LMS if live item data is needed; otherwise prepare the relevant offline search data.</li><li>Press Start in the software, then activate the reader's antenna using its antenna control. Green indicates antenna operation; blue indicates a tag detection on PRH200.</li><li>Scan a known test book, then a small set of tagged items slowly. Check that the Scanned counter increases and item information is correct.</li><li>Press Stop before switching off the device or closing the application. Use the power controls as documented for the device; boost mode is not recommended for shelf-order checking.</li></ol>
+</section>
+<section class="panel" id="training">
+<h2>8. Client training</h2>
+<ol class="workflow"><li>Demonstrate powering and connecting the unit, opening the software and performing Start → Scan → Stop.</li><li>Show Scanned (all detected items), Search for (items in the loaded search file), and Found (matched items).</li><li>Explain available notifications: missing/search match, hold or not checked in (where LMS data supports this), wrong location or other library, unprogrammed tags, security status and sequence errors.</li><li>For shelf-order work, load the correct sequence file and scan the shelf in order; avoid boost mode. Review results after each shelf.</li><li>Demonstrate saving the inventory and checking Arabic and English data. Have the librarian repeat the entire process with test items while you observe.</li></ol>
+<p>Do not enable security writing or automatic check-in during read-only training. Any circulation or RFID-writing operation requires explicit customer authorization.</p>
+</section>
+<section class="panel" id="files">
+<h2>9. Search files, sequence files and inventory export</h2>
+<h3>Search and shelf sequence</h3>
+<p>Prepare a UTF-8 export from the LMS with the required identifier and matching column layout. This is an illustrative CSV, not a mandatory vendor schema:</p>
+<pre>TagID,Title,Author,Location
+100001,Electronics Engineering,John Smith,A01
+100002,المكتبة الرقمية,أحمد محمد,A02</pre>
+<ol class="workflow"><li>Map the actual identifier, field order, headers and delimiter expected by the configured search-file profile.</li><li>Open the Search file in the application. For shelf-order checks, open a correctly sorted Sequence file as well.</li><li>Start a scan and confirm matching items display and Arabic characters are intact.</li></ol>
+<h3>Save results</h3>
+<ol class="workflow"><li>In General settings select the correct inventory output folder and enable Save inventory list.</li><li>Scan the assigned shelf or collection, press Stop, then inspect the saved inventory file before clearing results or closing.</li><li>Verify item IDs, duplicates, Arabic encoding and completeness before reconciling or importing records into the LMS.</li></ol>
+</section>
+<section class="panel" id="troubleshoot">
+<h2>10. Troubleshooting</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Check / action</th></tr></thead><tbody>
+<tr><td>Application does not open</td><td>Confirm license, installed launcher/runtime and application log. Use the approved matching installer.</td></tr>
+<tr><td>License error on Start</td><td>Verify the reader serial against the vendor-issued license and its correct location.</td></tr>
+<tr><td>Reader not found / cannot connect</td><td>Verify power, Wi-Fi, actual reader address, TCP port 10001 where configured, and whether another session is connected.</td></tr>
+<tr><td>Reader connects but no tags appear</td><td>Confirm antenna on, correct reader/profile, a known compatible tag and actual distance. Verify RFID data model without changing the tag.</td></tr>
+<tr><td>LMS does not connect</td><td>Check the second network path, actual endpoint, firewall approval, protocol, login and checksum. Test TCP then SIP2.</td></tr>
+<tr><td>Arabic displays as broken characters</td><td>Check the existing config.ini Standard SIP2 section for charset=utf8; restart and test the Arabic item response. Check search and export encodings separately.</td></tr>
+<tr><td>Wrong location / sequence</td><td>Verify identifier matching, correct search or sequence file, sort order and location data.</td></tr>
+<tr><td>No output file</td><td>Verify Save inventory list is enabled, output folder is writable, Stop completed and the correct output directory is being checked.</td></tr>
+</tbody></table></div>
+<h3>Read-only Windows checks</h3>
+<pre>netsh wlan show interfaces
+Get-NetIPConfiguration
+Test-NetConnection 192.168.10.10 -Port 10001
+explorer.exe "C:\ProgramData\bibliotheca\staffConnect Inventory"</pre>
+<p>Review logs; redact customer credentials and records before sharing. Escalate unresolved license or vendor-specific errors to Bibliotheca with version, serial and sanitized evidence.</p>
+</section>
+<section class="panel" id="backup">
+<h2>11. Backup and restore</h2>
+<ul class="detail-list"><li>Keep clean factory reference files separately from the customer's working backup.</li><li>Before any change, close the program and back up the existing ProgramData configuration and authorized supporting files. Restrict access to licenses and credentials.</li><li>Do not replace the installed JAR, modify unknown settings, delete original files or restore another customer's configuration.</li><li>If a change fails, close the application, restore the matching verified customer backup, restart and retest the reader, LMS, Arabic and inventory export.</li></ul>
+</section>
+<section class="panel" id="commissioning">
+<h2>12. Commissioning checklist</h2>
+<ul class="checklist">
+<li><label><input type="checkbox">Serial numbers / SO sent and correct licenses received</label></li>
+<li><label><input type="checkbox">Software installed and reader-specific license tested</label></li>
+<li><label><input type="checkbox">Wi-Fi, reader TCP and RFID settings verified</label></li>
+<li><label><input type="checkbox">LMS connection / actual item response verified if required</label></li>
+<li><label><input type="checkbox">Arabic and English item data checked; UTF-8 confirmed</label></li>
+<li><label><input type="checkbox">Read-only scanning, search/sequence file and inventory export tested as applicable</label></li>
+<li><label><input type="checkbox">Client demonstrates Start → Scan → Stop → Save</label></li>
+<li><label><input type="checkbox">Customer backup and service report completed</label></li>
+</ul>
+<p class="muted">Checklist is for this page session only. Record commissioning results in the authorized service report.</p>
+</section>
+<p class="muted">Reference: Bibliotheca G-LBIS1068EN.006 installation guide; reviewed staffConnect Inventory 1.57.0 configuration; ACSJZ field practice. Updated 29 December 2026. No live customer credentials or license files are included.</p>
+</main>
+<footer class="footer"><span>ACSJZ Technical Portal</span><span>Setup &amp; Training Guides</span></footer>
+</body></html>
