@@ -28,7 +28,7 @@ function dashboard() {
   return `${pageTitle('Technical workspace', 'Library equipment configuration, diagnostics and middleware support.')}
     <section class="overview-grid" aria-label="Portal status">
       <article class="hero">
-        <div class="hero-content"><p class="eyebrow">ACSJZ · FOUNDATION</p><h2>One workspace.<br>Three technical tools.</h2>
+        <div class="hero-content"><p class="eyebrow">ACSJZ · FOUNDATION</p><h2>One workspace.<br>Four technical tools.</h2>
         <p>Prepare your field service workflow from a single portal. The existing standalone tools remain unchanged.</p>
         <a class="hero-link" href="#documentation">Read the setup guide <span aria-hidden="true">↗</span></a></div>
         <div class="hero-art" aria-hidden="true">
@@ -42,8 +42,8 @@ function dashboard() {
         <a href="#local-connector" class="text-link">Download and launch <span aria-hidden="true">→</span></a>
       </article>
     </section>
-    <div class="section-heading"><h2>Applications</h2><span>3 standalone tools</span></div>
-    <section class="tool-grid" aria-label="Applications">${MODULES.map(moduleCard).join('')}</section>
+    <div class="section-heading"><h2>Applications</h2><span>4 technical tools</span></div>
+    <section class="tool-grid" aria-label="Applications">${MODULES.map(moduleCard).join('')}<article class="tool-card"><div class="tool-top"><span class="module-icon blue" aria-hidden="true">▣</span><span class="module-kind">Configuration</span></div><h3>Gate File Generator</h3><p class="description">Generate a ready-to-copy staffConnect gate configuration ZIP without a connector.</p><div class="tool-meta"><span class="revision">HF7-HF1</span><span class="integration"><span class="status-dot neutral"></span> Available</span></div><a class="module-link" href="./gate-file-generator.html">Open generator <span aria-hidden="true">→</span></a></article></section>
     <section class="release-panel">
       <div><h2>Development roadmap</h2><p>Current scope: Gate Configurator integration.</p></div>
       <ol class="roadmap">${STAGES.map((stage, index) => `<li class="${esc(stage.state)}"><span class="step-number">${index + 1}</span><span>${esc(stage.name)}</span>${stage.state === 'current' ? '<small>Current</small>' : stage.state === 'complete' ? '<small>Complete</small>' : '<small>Planned</small>'}</li>`).join('')}</ol>
