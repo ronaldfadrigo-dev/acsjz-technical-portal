@@ -33,7 +33,15 @@ test('UTF-8 and explicit viewport are declared', () => {
 });
 test('frontend references use relative assets for GitHub Pages project paths', async () => {
   const refs = [...html.matchAll(/(?:href|src)="(\.\/assets\/[^"]+)"/g)].map(match => match[1]);
-  assert.equal(refs.length,3);
+  assert.deepEqual(new Set(refs.map(ref => ref.split('?')[0])), new Set([
+    './assets/icons/favicon.svg',
+    './assets/css/styles.css',
+    './assets/js/app.js',
+    './assets/guides/mobile-inventory.html',
+    './assets/guides/mobile-dla.html'
+  ]));
+  assert.ok(app.includes('./assets/guides/mobile-inventory.html'));
+  assert.ok(app.includes('./assets/guides/mobile-dla.html'));
   for (const ref of refs) assert.ok((await readFile(new URL('../' + ref.slice(2),import.meta.url))).length > 0);
   assert.doesNotMatch(html, /(?:href|src)="\/assets\//);
 });
