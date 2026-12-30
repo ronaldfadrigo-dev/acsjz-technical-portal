@@ -119,8 +119,15 @@ charset=utf8</pre>
 100001,Electronics Engineering,John Smith,A01
 100002,المكتبة الرقمية,أحمد محمد,A02</pre>
 <ol class="workflow"><li>Map the actual identifier, field order, headers and delimiter expected by the configured search-file profile.</li><li>Open the Search file in the application. For shelf-order checks, open a correctly sorted Sequence file as well.</li><li>Start a scan and confirm matching items display and Arabic characters are intact.</li></ol>
+<h3>Offline inventory — enable Save inventory list by default</h3>
+<p>For offline inventory, configure staffConnect Inventory to open with <strong>Save inventory list</strong> checked by default. This setting was confirmed by ACSJZ field experience on 30 December 2026.</p>
+<pre>C:\ProgramData\bibliotheca\staffConnect Inventory\config\config.ini</pre>
+<pre>[config]
+inventoryList.enabled=1</pre>
+<ol class="workflow"><li>Close staffConnect Inventory and back up the existing config.ini.</li><li>Add <code>inventoryList.enabled=1</code> inside the existing <code>[config]</code> section, or update the existing key if present. Do not create a duplicate section or overwrite other reader settings.</li><li>Save the file using its existing encoding and restart the application.</li><li>Confirm that <strong>Save inventory list</strong> is checked, <strong>Use LMS</strong> is unchecked for offline operation, and <strong>Write security</strong> is set to <strong>No change</strong>.</li></ol>
+<p><code>inventoryList.enabled=1</code> enables the checkbox by default; <code>inventoryList.enabled=0</code> disables it by default. This is not a checkbox lock. Verify the output folder and perform a test scan to confirm that the inventory file is actually saved.</p>
 <h3>Save results</h3>
-<ol class="workflow"><li>In General settings select the correct inventory output folder and enable Save inventory list.</li><li>Scan the assigned shelf or collection, press Stop, then inspect the saved inventory file before clearing results or closing.</li><li>Verify item IDs, duplicates, Arabic encoding and completeness before reconciling or importing records into the LMS.</li></ol>
+<ol class="workflow"><li>In General settings select the correct inventory output folder and verify Save inventory list is enabled.</li><li>Scan the assigned shelf or collection, press Stop, then inspect the saved inventory file before clearing results or closing.</li><li>Verify item IDs, duplicates, Arabic encoding and completeness before reconciling or importing records into the LMS.</li></ol>
 </section>
 <section class="panel" id="troubleshoot">
 <h2>10. Troubleshooting</h2>
@@ -132,6 +139,7 @@ charset=utf8</pre>
 <tr><td>LMS does not connect</td><td>Check the second network path, actual endpoint, firewall approval, protocol, login and checksum. Test TCP then SIP2.</td></tr>
 <tr><td>Arabic displays as broken characters</td><td>Check the existing config.ini Standard SIP2 section for charset=utf8; restart and test the Arabic item response. Check search and export encodings separately.</td></tr>
 <tr><td>Wrong location / sequence</td><td>Verify identifier matching, correct search or sequence file, sort order and location data.</td></tr>
+<tr><td>Save inventory list is unchecked at startup</td><td>Check <code>inventoryList.enabled=1</code> in the existing <code>[config]</code> section of config.ini. Restart and check the effective setting; investigate local overrides if needed.</td></tr>
 <tr><td>No output file</td><td>Verify Save inventory list is enabled, output folder is writable, Stop completed and the correct output directory is being checked.</td></tr>
 </tbody></table></div>
 <h3>Read-only Windows checks</h3>
@@ -153,13 +161,14 @@ explorer.exe "C:\ProgramData\bibliotheca\staffConnect Inventory"</pre>
 <li><label><input type="checkbox">Wi-Fi, reader TCP and RFID settings verified</label></li>
 <li><label><input type="checkbox">LMS connection / actual item response verified if required</label></li>
 <li><label><input type="checkbox">Arabic and English item data checked; UTF-8 confirmed</label></li>
+<li><label><input type="checkbox">Offline mode: Save inventory list checked at startup; Use LMS unchecked and test inventory file verified, if applicable</label></li>
 <li><label><input type="checkbox">Read-only scanning, search/sequence file and inventory export tested as applicable</label></li>
 <li><label><input type="checkbox">Client demonstrates Start → Scan → Stop → Save</label></li>
 <li><label><input type="checkbox">Customer backup and service report completed</label></li>
 </ul>
 <p class="muted">Checklist is for this page session only. Record commissioning results in the authorized service report.</p>
 </section>
-<p class="muted">Reference: Bibliotheca G-LBIS1068EN.006 installation guide; reviewed staffConnect Inventory 1.57.0 configuration; ACSJZ field practice. Updated 29 December 2026. No live customer credentials or license files are included.</p>
+<p class="muted">Reference: Bibliotheca G-LBIS1068EN.006 installation guide; reviewed staffConnect Inventory 1.57.0 configuration; ACSJZ field practice. Updated 30 December 2026. No live customer credentials or license files are included.</p>
 </main>
 <footer class="footer"><span>ACSJZ Technical Portal</span><span>Setup &amp; Training Guides</span></footer>
 </body></html>
