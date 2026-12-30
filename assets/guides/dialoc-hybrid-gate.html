@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Dialoc ID Diamond Hybrid EM/RFID gate field commissioning overview and official software resources.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Dialoc ID Hybrid Gate — Setup Guide | ACSJZ Technical Portal</title>
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.css?v=R0003">
+<style>
+.guide-shell{max-width:1040px;margin:0 auto;padding:30px 24px 52px}
+.guide-shell .panel{margin:0 0 17px;overflow-wrap:anywhere}
+.guide-shell p:last-child{margin-bottom:0}
+.guide-shell h3{font-size:15px;margin:20px 0 8px}
+.guide-shell code,.guide-shell pre{font-family:Consolas,"Courier New",monospace;font-size:13px}
+.guide-shell code{overflow-wrap:anywhere}
+.guide-shell pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5f9;color:#15263b;padding:14px;border:1px solid #dfe5ed;border-radius:7px;line-height:1.65;margin:12px 0}
+.guide-shell .links{display:flex;gap:12px;flex-wrap:wrap}
+.guide-shell .jump{display:flex;flex-wrap:wrap;gap:6px 20px}
+.guide-shell .jump a{font-size:13px;color:#1b5cbe;padding:4px 0}
+.guide-shell .jump a:hover{text-decoration:underline}
+.guide-shell .critical{border-left:4px solid #1c9585}
+.guide-shell .checklist{list-style:none;padding:0;line-height:1.6;color:#43566e;margin:0;font-size:14px}
+.guide-shell .checklist li{margin:7px 0}
+.guide-shell input[type="checkbox"]{accent-color:#1c9585;margin-right:9px}
+.guide-shell table{width:100%;border-collapse:collapse;font-size:13px;color:#43566e;text-align:left}
+.guide-shell td,.guide-shell th{vertical-align:top;padding:10px 8px;border-bottom:1px solid #dfe5ed}
+.guide-shell th{color:#15263b;background:#f2f5f9}
+.guide-shell .table-wrap{overflow:auto}
+.guide-shell section{scroll-margin-top:16px}
+@media(max-width:600px){.guide-shell{padding:20px 14px 40px}.guide-shell .panel{padding:17px}.guide-shell .primary-link{white-space:normal}}
+@media print{.topbar,.back-link,.jump,.footer{display:none}.guide-shell{padding:0;max-width:none}.guide-shell .panel{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="breadcrumb"><a class="text-link" href="../../index.html#dashboard">ACSJZ Technical Portal</a><span aria-hidden="true">/</span><strong>Setup &amp; Training Guides</strong></div>
+</header>
+<main class="guide-shell" id="main">
+<a class="back-link" href="../../index.html#dashboard">← Back to dashboard</a>
+<div class="page-heading"><h1>Dialoc ID Hybrid Gate — Setup Guide</h1><p>Diamond Hybrid EM/RFID Premium · Field commissioning · Technician reference</p></div>
+<section class="panel critical"><h2>Complete Hybrid Gate Setup &amp; Training Guide</h2><p>Manual-based technician field reference for the Diamond Hybrid Premium system: CAN connection, configuration review, backup and rollback, EM/RFID commissioning, antenna checks, troubleshooting and staff acceptance.</p><p><a class="primary-link" href="https://acsjz-dialoc-id-hybrid-gate-guide.coolglove64.chatgpt.site/" rel="noopener noreferrer">Open complete setup guide</a></p><p class="muted">Private guide · Authorized ChatGPT account required. Confirm the exact gate and firmware before use.</p></section>
+<section class="panel"><h2>CAN Configuration Software</h2><p>Official configuration tool for compatible Diamond Premium systems, with USB/Ethernet-to-CAN bridge support. The manufacturer provides software and drivers through its partner portal; sign-in is required.</p><div class="links"><a class="primary-link" href="https://www.dialocidlibrary.com/login/" target="_blank" rel="noopener noreferrer">Open official software download portal</a><a class="text-link" href="https://www.dialocidlibrary.com/contact-us/support/" target="_blank" rel="noopener noreferrer">Request software from vendor support</a></div><p class="muted">A direct installer link and current compatible build have not been verified. Obtain the approved version and signed drivers for your actual hardware and Windows version.</p></section>
+<section class="panel"><h2>Equipment overview</h2><p>Hybrid gates combine electromagnetic strip detection and HF RFID detection. An EPD controller handles the EM system and an MCQ controller handles RFID, depending on the installed hardware revision.</p><div class="table-wrap"><table><thead><tr><th>Technology</th><th>Purpose</th></tr></thead><tbody><tr><td>EM</td><td>Traditional library security strips</td></tr><tr><td>HF RFID</td><td>Compatible library RFID tags</td></tr><tr><td>CAN bus</td><td>Service and device communication via dedicated bridge</td></tr></tbody></table></div><p><a href="https://www.dialocidlibrary.com/library-solutions/security-detection-systems/hybrid/diamond-hybrid-emrfid-premium/" target="_blank" rel="noopener noreferrer">Official Diamond Hybrid product information</a></p></section>
+<section class="panel"><h2>Field commissioning workflow</h2><ol><li>Identify the gate model, controller revisions, software and firmware. Obtain customer authorization and original backups.</li><li>Verify the approved CAN bridge, connections and software prerequisites. Preserve the existing gate settings.</li><li>Inspect device discovery, configuration and diagnostics in accordance with the matching manufacturer manuals.</li><li>Validate EM and RFID detection with approved test items; check alarm indicators and people counting where installed.</li><li>Document results, resolve or escalate failures, restore normal operating status and train library staff.</li></ol><p>For technical settings and page-specific manual references, use the private complete guide above. The public page does not expose site configurations, partner installers, credentials or detailed intervention settings.</p></section>
+<section class="panel"><h2>Acceptance checklist</h2><ul class="checklist"><li><label><input type="checkbox">Equipment model, firmware and CAN software confirmed</label></li><li><label><input type="checkbox">Original backups preserved before any changes</label></li><li><label><input type="checkbox">EM tests passed in each aisle</label></li><li><label><input type="checkbox">RFID tests passed in each aisle</label></li><li><label><input type="checkbox">Alarm indicators and people counting checked where applicable</label></li><li><label><input type="checkbox">Customer training, records and acceptance completed</label></li></ul></section></main><footer class="footer">ACSJZ Technical Portal · R0001 · Field workflow overview</footer></body></html>
